@@ -125,14 +125,23 @@ dialog .in{padding:20px 0 48px;width:min(94vw,1100px)}dialog .lead{margin-bottom
 #stbl .best{background:light-dark(#ffe684,#5a4a08);font-weight:700}#stbl .un{color:var(--soft);font-size:14px;font-weight:400}
 .lk a{display:block;padding:10px 0;margin:4px 0;border:1px solid var(--sea);border-radius:8px;font-size:15px;text-decoration:none}.lk a:first-child{background:var(--sea);color:#fff;font-weight:700}
 .kx{display:inline-block;padding:1px 10px;background:light-dark(#ffe684,#5a4a08);font-weight:700}
+#mh{scroll-margin-top:84px}#mpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+#mpick button{min-height:48px;padding:6px 4px;border:2px solid var(--sea);border-radius:10px;background:none;color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;line-height:1.25;cursor:pointer}#mpick button[aria-pressed=true]{background:var(--sea);color:#fff}
+#lmap{height:min(62vh,460px);background:#cfe6ec;border-radius:12px;z-index:0;isolation:isolate}#lmap .leaflet-tooltip{font:700 14px/1.2 "IBM Plex Sans KR",sans-serif;color:#1d2529;padding:4px 7px}
+.pin{display:grid;place-items:center;border-radius:50%;background:#0b6f8c;color:#fff;border:3px solid #fff;box-shadow:0 1px 4px #0007;font:700 16px/1 "IBM Plex Sans KR",sans-serif}.pin.on{background:#c2325f}.pin.spot{background:#ffd22e;color:#1d2529}
+#mmsg:empty{display:none}#mroute{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#mroute a{padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none}#mroute b{display:block;font:400 24px/1.2 "Do Hyeon",sans-serif}#mroute u{font-size:14px}
 #asks{margin:10px 0 24px;padding-left:20px}#asks li{padding:5px 0}
 @media(max-width:600px){#stbl{font-size:13px}#stbl th,#stbl td{padding:11px 3px}#stbl thead>tr>*{font-size:17px}#stbl tbody th{font-size:13px}#stbl .key td{font-size:15px}#stbl .un{font-size:13px}.lk a{font-size:14px}}
 </style>
 <dialog id="stay" aria-labelledby="st"><header><h2 id="st">첫날 숙소 후보 비교</h2><button type="button" id="close">닫기</button></header>
-<div class="in"><p class="lead">3월 26일(금) 1박, 5명 기준. <span class="kx">노란 칸</span>이 그 항목에서 좋은 곳이에요.</p>
+<div class="in"><p class="lead">3월 26일(금) 1박, 5명 기준. <span class="kx">노란 칸</span>이 그 항목에서 좋은 곳이에요. <a href="#lmap" id="tomap">지도 바로 보기</a></p>
 <table id="stbl"></table>
+<h3 id="mh" style="margin-top:32px">숙소 위치와 이동 경로</h3>
+<div id="mpick" role="group" aria-label="지도에서 볼 숙소"></div>
+<div id="lmap"></div><p id="mmsg" role="status"></p>
+<div id="mroute" aria-live="polite"></div>
 <h3 style="margin-top:32px">예약 전에 물어보세요</h3><ul id="asks"></ul>
-<p><small>4번은 후보에서 뺐어요. 2026년 12월 30일 기준이고 요금은 기본 안내가예요. 이동 시간은 추정값이며 3번과 5번은 마을 위치로 계산했어요.</small></p></div></dialog>
+<p><small>지도의 선은 직선이라 실제 도로와 달라요. 옅은 원이 있는 3번과 5번은 대략적인 위치예요. 4번은 후보에서 뺐어요. 2026년 12월 30일 기준이고 요금은 기본 안내가예요. 이동 시간은 추정값이에요.</small></p></div></dialog>
 
 <footer class="band" style="border-top:1px solid var(--line)"><div class="in"><p><small>2026년 12월 29일에 확인한 정보예요. 운영시간과 요금은 바뀔 수 있으니 방문 전에 다시 확인하세요.</small></p>
 <p><small>참고: <a href="https://www.jeju.com/blog/spot-jeju-march-canola-cherry-blossom">3월 꽃 명소와 개화일</a>, <a href="https://www.ktriptips.com/kor/tourspot/1906195">동백동산</a>, <a href="https://www.jeju.com/blog/cafe-oceanview-bakery-by-region">오션뷰 카페 영업시간</a>, <a href="https://autoreserve.com/en/restaurants/dUeFwKC2Abk5ng2KQoGn">머문 베이커리카페</a>, <a href="https://www.jeju.com/blog/itinerary-jeju-barrier-free-course">사려니숲길 무장애 코스</a>, <a href="https://www.jeju.com/blog/jeju-summer-escape-heat-forest">절물자연휴양림</a>, <a href="https://www.vegannews.co.kr/news/article.html?no=391320">서귀포 치유의 숲</a>, Google 지도 장소 정보와 후기</small></p></div></footer>
@@ -213,13 +222,13 @@ let K={};try{K=JSON.parse(localStorage.getItem('jeju-eat2'))||{}}catch(_){}
 const open=new Set(),own=m=>m.g.filter(g=>g!='port'),key=m=>own(m).join('-'),picks=m=>m.g.flatMap(g=>G[g].o).filter(o=>(K[key(m)]||[]).includes(o)),sel=m=>picks(m)[0]||G[own(m)[0]].o[0];
 // 첫날 숙소 후보: no 번호, r 방, b 욕실, f 층, fs 층 짧게, d 상세 [항목, 내용], ask 예약 전 질문
 const STAY=[
-{no:1,n:'코코프리미어리조트 (구 오션갤러리)',r:3,b:2,fs:'1층 객실 있음',f:'1층 객실 있음, 배정은 요청해야 해요',ty:'리조트 객실, 43평',m:'4명 기준, 최대 6명',u:'https://www.trip.com/w/wdRnVKPclX2',q:'제주 성산읍 환해장성로 231',
+{no:1,ll:[33.38813,126.88977],n:'코코프리미어리조트 (구 오션갤러리)',r:3,b:2,fs:'1층 객실 있음',f:'1층 객실 있음, 배정은 요청해야 해요',ty:'리조트 객실, 43평',m:'4명 기준, 최대 6명',u:'https://www.trip.com/w/wdRnVKPclX2',q:'제주 성산읍 환해장성로 231',
 sn:'코코<br>프리미어',v:["*3개", "*2개", "1층 객실<br>요청", "*5명 모두", "6명", "1.5km", "*16분", "35분", "31.8만 원~<br>5명 추가 별도", "9.6/10<br>후기 6", "16:00", "11:00"],ask:'1층 객실로 배정되는지, 5명 총액, 엘리베이터'},
-{no:2,n:'드림인제주 독채펜션',r:3,b:2,fs:'2층 독채',f:'1층과 2층을 모두 쓰는 독채, 집 안에 계단',ty:'독채, 30평',m:'4명 기준, 최대 8명',u:'https://kr.trip.com/hotels/w/detail/?checkin=2027-03-26&checkout=2027-03-27&cityid=35796&curr=KRW&hotelid=21834726&locale=ko-KR',q:'제주 성산읍 서성일로747번길 5-14',
+{no:2,ll:[33.43155,126.86054],n:'드림인제주 독채펜션',r:3,b:2,fs:'2층 독채',f:'1층과 2층을 모두 쓰는 독채, 집 안에 계단',ty:'독채, 30평',m:'4명 기준, 최대 8명',u:'https://kr.trip.com/hotels/w/detail/?checkin=2027-03-26&checkout=2027-03-27&cityid=35796&curr=KRW&hotelid=21834726&locale=ko-KR',q:'제주 성산읍 서성일로747번길 5-14',
 sn:'드림인<br>제주',v:["*3개", "*2개", "1·2층 독채<br>집 안 계단", "2명<br>3명은 바닥", "8명", "1.8km", "18분", "*31분", "*24만 원쯤<br>5명 기준", "9.6/10<br>후기 31", "16:00", "11:00"],ask:'침대방이 1층인지, 5명 총액, 난방'},
-{no:3,n:'오니하우스',r:2,b:1,fs:'층 확인 필요',f:'안내에 없음, 호스트에게 확인',ty:'독채, 27평',m:'최대 6명',u:'https://www.airbnb.co.kr/rooms/1210106434409167210?check_in=2027-03-26&check_out=2027-03-27&guests=5&adults=5',q:'오니하우스 성산읍 시흥리',
+{no:3,ll:[33.478,126.8975],ap:1,n:'오니하우스',r:2,b:1,fs:'층 확인 필요',f:'안내에 없음, 호스트에게 확인',ty:'독채, 27평',m:'최대 6명',u:'https://www.airbnb.co.kr/rooms/1210106434409167210?check_in=2027-03-26&check_out=2027-03-27&guests=5&adults=5',q:'오니하우스 성산읍 시흥리',
 sn:'오니<br>하우스',v:["2개", "1개", "?확인 필요", "*5명 모두", "6명", "0.5km쯤", "18분", "41분", "?앱에서 확인", "*4.95/5<br>후기 84", "?확인 필요", "?확인 필요"],ask:'단층인지, 5명 총액, 체크인 시간과 난방'},
-{no:5,n:'스테이다랑쉬501',r:2,b:2,fs:'1층',f:'2층 건물의 1층, 위층에 주민 거주',ty:'타운하우스',m:'최대 5명',u:'https://www.airbnb.co.kr/rooms/646151994127621371?check_in=2027-03-26&check_out=2027-03-27&guests=5&adults=5',q:'스테이다랑쉬501',
+{no:5,ll:[33.49531,126.8081],ap:1,n:'스테이다랑쉬501',r:2,b:2,fs:'1층',f:'2층 건물의 1층, 위층에 주민 거주',ty:'타운하우스',m:'최대 5명',u:'https://www.airbnb.co.kr/rooms/646151994127621371?check_in=2027-03-26&check_out=2027-03-27&guests=5&adults=5',q:'스테이다랑쉬501',
 sn:'스테이<br>다랑쉬',v:["2개", "*2개", "*1층", "4명<br>1명은 바닥", "5명", "*걸어서 1분", "32분", "*31분", "?앱에서 확인", "*4.94/5<br>후기 233", "?확인 필요", "?확인 필요"],ask:'정확한 주소, 5명 총액, 체크인 시간과 난방'}];
 const C=[
 {id:'balance',n:'숲과 바다 균형',k:'가장 추천',s:'첫날은 성산, 둘째 날은 함덕 바닷가에서 묵으며 숲, 유채꽃, 바다를 골고루 봐요. 첫날 저녁 이동이 짧고, 셋째 날 동백동산과 공항도 가까워요.',f:'숙소 2곳, 숲 3곳, 유채꽃 2곳',h:[STAY.map(a=>[a.n,`방 ${a.r}개, 욕실 ${a.b}개, ${a.fs}`,a.u,a.q,a.no]),[['제주주광리조트','침실 2개와 거실이 있다는 후기'],['인피니티펜션다이빙리조트','바다 전망, 침실 2개 방 있음'],['소노벨 제주','함덕해수욕장 바로 옆']]],w:'처음부터 끝까지 무난한 코스를 원할 때',
@@ -283,8 +292,31 @@ $('cmp').innerHTML=C.map(c=>`<div class="row"><b>${c.n}</b><div class="wrap"><di
 const ROW=['방','욕실','층','침대에서 자는 사람','최대 인원','편의점','섭지코지 거리','녹산로 거리','요금','평점','체크인','체크아웃'];
 $('stbl').innerHTML=`<thead><tr><td></td>${STAY.map(a=>`<th scope="col"><small>${a.no}번</small>${a.sn}</th>`).join('')}</tr></thead><tbody>${ROW.map((r,i)=>`<tr${i<3?' class="key"':''}><th scope="row">${r}</th>${STAY.map(a=>{const t=a.v[i],c=t[0];return `<td${c=='*'?' class="best"':c=='?'?' class="un"':''}>${t.replace(/^[*?]/,'')}</td>`}).join('')}</tr>`).join('')}<tr><th scope="row">보러 가기</th>${STAY.map(a=>`<td class="lk"><a href="${a.u}" aria-label="${a.n} 예약 페이지">예약</a><a href="${nv(a.q)}" aria-label="${a.n} 네이버 지도">지도</a></td>`).join('')}</tr></tbody>`;
 $('asks').innerHTML=STAY.map(a=>`<li><b>${a.no}. ${a.n}</b>: ${a.ask}${a.no==1?' (1566-6089)':a.no==2?' (010-3147-2739)':' (에어비앤비 메시지)'}</li>`).join('');
+// 실제 지도(Leaflet, OpenStreetMap). 팝업을 처음 열 때만 불러옴
+const SJ=[33.42421,126.93111],NS=[33.39866,126.7201];let map,layer,on=STAY[3];
+const way=(a,b,x,y)=>`https://map.kakao.com/link/from/${encodeURIComponent(a)},${x}/to/${encodeURIComponent(b)},${y}`;
+const pin=(t,c,z)=>window.L.divIcon({className:'',html:`<div class="pin ${c}" style="width:${z}px;height:${z}px">${t}</div>`,iconSize:[z,z]});
+function pickStay(a){on=a;const nm=a.n.replace(/ \(.*/,'');
+$('mpick').innerHTML=STAY.map(v=>`<button type="button" id="m-${v.no}" aria-pressed="${v==a}">${v.no}번<br>${v.sn}</button>`).join('');
+$('mroute').innerHTML=[['첫날 저녁, 섭지코지에서 숙소',a.v[6],way('섭지코지',nm,SJ,a.ll)],['둘째 날 아침, 숙소에서 녹산로',a.v[7],way(nm,'녹산로',a.ll,NS)]].map(([t,m,u])=>`<a href="${u}">${t}<b>약 ${m.replace('*','')}</b><u>카카오맵 길찾기</u></a>`).join('');
+if(!map)return;layer.clearLayers();
+window.L.polyline([SJ,a.ll],{color:'#c2325f',weight:5}).addTo(layer);window.L.polyline([a.ll,NS],{color:'#c2325f',weight:5,dashArray:'4 10'}).addTo(layer);
+[['섭지코지',SJ],['녹산로',NS]].forEach(([n,p])=>window.L.marker(p,{icon:pin('','spot',22),alt:n}).bindTooltip(n,{permanent:true,direction:'bottom',offset:[0,10]}).addTo(layer));
+STAY.forEach(v=>{if(v.ap)window.L.circle(v.ll,{radius:900,color:'#0b6f8c',weight:1,fillOpacity:.15}).addTo(layer);
+const m=window.L.marker(v.ll,{icon:pin(v.no,v==a?'on':'',v==a?38:32),alt:v.n,zIndexOffset:v==a?500:0}).on('click',()=>pickStay(v)).addTo(layer);
+if(v==a||$('lmap').clientWidth>600)m.bindTooltip(v.sn.replace('<br>',''),{permanent:true,direction:v.no==1?'bottom':'top',offset:[0,v.no==1?16:-16]})})}
+function loadMap(){if(map||$('lcss'))return;const c=document.createElement('link'),j=document.createElement('script'),B='https://unpkg.com/leaflet@1.9.4/dist/';
+c.id='lcss';c.rel='stylesheet';c.href=B+'leaflet.css';j.src=B+'leaflet.js';
+const bad=()=>{$('mmsg').textContent='배경 지도를 불러오지 못했어요. 인터넷 연결을 확인하거나 아래 길찾기 링크를 이용하세요.'};
+j.onerror=()=>{c.remove();bad()};
+j.onload=()=>{map=window.L.map('lmap',{zoomSnap:.25,scrollWheelZoom:false,dragging:!window.L.Browser.mobile});layer=window.L.layerGroup().addTo(map);
+if(location.protocol=='file:')$('mmsg').innerHTML='저장한 파일에서는 위치만 보여요. <a href="https://rolrolrara.github.io/Trip/jeju/#stay">온라인 페이지</a>에서 열면 배경 지도도 나와요.';else window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).on('tileerror',bad).on('tileload',()=>{$('mmsg').textContent=''}).addTo(map);
+map.fitBounds([SJ,NS,...STAY.map(v=>v.ll)],{padding:[40,46]});pickStay(on)};
+document.head.append(c,j)}
+$('mpick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pickStay(STAY.find(v=>'m-'+v.no==b.id));$(b.id).focus()}});
+$('tomap').addEventListener('click',e=>{e.preventDefault();$('mh').scrollIntoView()});pickStay(on);
 const box=$('stay');let pushed=false;
-const openStay=()=>{if(!box.open){box.showModal();box.scrollTop=0;document.documentElement.style.overflow='hidden'}};
+const openStay=()=>{if(!box.open){box.showModal();box.scrollTop=0;document.documentElement.style.overflow='hidden';loadMap()}};
 const shut=()=>{if(pushed){history.back()}else{history.replaceState(null,'',location.pathname+location.search+'#'+cur.id);box.close()}};
 box.addEventListener('close',()=>{document.documentElement.style.overflow='';pushed=false});
 box.addEventListener('cancel',e=>{e.preventDefault();shut()});$('close').addEventListener('click',shut);
