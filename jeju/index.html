@@ -49,7 +49,7 @@ time{font-weight:700;font-variant-numeric:tabular-nums}
 .go{display:flex;gap:8px;margin:8px 0 4px}.day .go a{padding:9px 14px;border:1px solid var(--soft);border-radius:8px;font-size:14px;line-height:1.5}.meal .go{font-weight:400;color:var(--ink)}.meal{background:var(--band);margin-inline:-10px;padding-inline:10px!important}.meal div>span:first-child{font-size:14px;font-weight:700;color:var(--pink)}.meal p a{padding:0!important;font-size:15px!important}.meal details,.fix{grid-column:1/-1}.fix h4{margin-top:8px!important}.meal summary{min-height:44px;padding:10px 14px;border-radius:8px;background:var(--sea);color:#fff;font-weight:700;cursor:pointer}
 .meal h4{margin:18px 0 0;font-size:16px;color:var(--pink)}.opt{padding:14px 0;border-bottom:1px solid var(--line)}.opt:last-child{border:0}
 .opt .go{margin-bottom:0}.opt label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}.opt input{width:22px;height:22px;margin:0;accent-color:var(--pink)}
-.stay{font-size:15px;color:var(--soft);line-height:1.9}.day .bed{padding-top:14px}.day .bed b{display:inline;margin-right:8px}
+.stay{font-size:15px}.stay h4{margin:12px 0 0;font-size:16px;color:var(--pink)}.stay p{margin-top:10px;color:var(--soft)}.stay b{font-size:16px;color:var(--ink)}.day .bed{padding-top:14px}.day .bed b{display:inline;margin-right:8px}
 @media(max-width:820px){#days{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main><section class="band"><div class="in"><h2 id="dt"></h2>
@@ -131,7 +131,7 @@ jeol:{n:'절물휴양림',x:126.630,y:33.439,a:'l',q:'절물자연휴양림',t:'
 db:{n:'동백동산',x:126.715,y:33.510,a:'l',q:'동백동산 습지센터',t:'습지센터에서 30~40분만 걷고 되돌아와요. 돌길이라 운동화 필수. 무료.'},
 mm:{n:'머문 카페',x:126.796,y:33.556,a:'t',q:'머문 베이커리카페 월정',t:'월정리 바다가 보이는 실내 창가에서 쉬어요. 일요일에도 열어요.'},
 del:{n:'델문도',x:126.669,y:33.544,a:'t',q:'카페 델문도 함덕',t:'함덕해수욕장 바로 옆이에요. 공항과 가까워 마지막 날이 편해요.'},
-gj:{n:'구좌 숙소',x:126.86,y:33.525,h:1},sg:{n:'성산 숙소',x:126.915,y:33.46,h:1},hd:{n:'함덕 숙소',x:126.67,y:33.54,h:1},jm:{n:'중문 숙소',x:126.41,y:33.25,h:1},sp:{n:'서귀포 숙소',x:126.56,y:33.25,h:1}};
+gj:{n:'구좌 숙소',x:126.86,y:33.525,h:1},og:{n:'성산 숙소',x:126.8898,y:33.3881,h:1},sg:{n:'성산 숙소',x:126.915,y:33.46,h:1},hd:{n:'함덕 숙소',x:126.67,y:33.54,h:1},jm:{n:'중문 숙소',x:126.41,y:33.25,h:1},sp:{n:'서귀포 숙소',x:126.56,y:33.25,h:1}};
 // 식당 한 줄: 키|이름|검색어|경도|위도|메뉴|영업시간|전화|구글 평점|평가 수|네이버 링크(있으면)
 const R=Object.fromEntries(`bh|비자향|비자향 평대리|126.8114|33.4961|쌈정식, 된장찌개. 비자림 바로 앞|11:00~15:00||4.6|166|https://naver.me/5wrRPCgA
 eh|은희네해장국|은희네해장국 본점|126.5408|33.5085|소고기해장국 한 가지. 선지는 빼달라고 할 수 있고 음식이 빨리 나와요|06:00~15:00, 목요일 휴무|064-726-5622|4.3|2385|https://naver.me/FBMPGR4j
@@ -189,9 +189,9 @@ let K={};try{K=JSON.parse(localStorage.getItem('jeju-eat2'))||{}}catch(_){}
 // picks: 찜한 식당들(기본 없음). sel: 운전 시간 계산에 쓰는 대표 위치(찜한 첫 집, 없으면 그 지역)
 const open=new Set(),own=m=>m.g.filter(g=>g!='port'),key=m=>own(m).join('-'),picks=m=>m.g.flatMap(g=>G[g].o).filter(o=>(K[key(m)]||[]).includes(o)),sel=m=>picks(m)[0]||G[own(m)[0]].o[0];
 const C=[
-{id:'balance',n:'숲과 바다 균형',k:'가장 추천',s:'함덕에서 이틀 묵으며 숲, 유채꽃, 바다를 골고루 봐요. 숙소를 옮기지 않고, 셋째 날 동백동산과 공항도 가까워요.',f:'숙소 1곳, 숲 3곳, 유채꽃 2곳',h:[['제주주광리조트','침실 2개와 거실이 있다는 후기'],['인피니티펜션다이빙리조트','바다 전망, 침실 2개 방 있음'],['소노벨 제주','함덕해수욕장 바로 옆']],w:'처음부터 끝까지 무난한 코스를 원할 때',
-d:[{s:[['11:20','air','도착 후 렌터카를 받아 동쪽으로 출발해요.'],eat('12:30','port','bija'),['13:40','bija'],['15:30','ss'],['16:20','sj'],['17:10',0,'함덕으로 이동','1시간쯤 걸려요. 해가 지기 전에 출발해 숙소에 짐을 풀어요.'],dinner('18:30','ham1')],b:'hd'},
-{s:[['10:00','nok'],['11:10','sar'],eat('12:50','gyo','gasi'),['14:10','san'],['15:50',0,'함덕 숙소에서 휴식','저녁 전까지 쉬거나 함덕해수욕장과 서우봉 아래를 걸어요.'],dinner('18:00','ham2')],v:[['10:00','nok'],eat('12:00','gyo','gasi'),['13:30','sar'],['15:10','san'],dinner('18:00','ham2')],b:'hd'},
+{id:'balance',n:'숲과 바다 균형',k:'가장 추천',s:'첫날은 성산, 둘째 날은 함덕 바닷가에서 묵으며 숲, 유채꽃, 바다를 골고루 봐요. 첫날 저녁 이동이 짧고, 셋째 날 동백동산과 공항도 가까워요.',f:'숙소 2곳, 숲 3곳, 유채꽃 2곳',h:[[['제주 오션갤러리 호텔앤리조트','침실 3개, 욕실 2개, 43평. 4인 기준 최대 6인이라 추가 요금을 확인하세요. 체크인 16:00, 체크아웃 11:00. 코코프리미어리조트로 이름이 바뀌었을 수 있어요.','https://www.trip.com/w/wdRnVKPclX2','제주 성산읍 환해장성로 231']],[['제주주광리조트','침실 2개와 거실이 있다는 후기'],['인피니티펜션다이빙리조트','바다 전망, 침실 2개 방 있음'],['소노벨 제주','함덕해수욕장 바로 옆']]],w:'처음부터 끝까지 무난한 코스를 원할 때',
+d:[{s:[['11:20','air','도착 후 렌터카를 받아 동쪽으로 출발해요.'],eat('12:30','port','bija'),['13:40','bija'],['15:30','ss'],['16:20','sj'],dinner('17:40','ssdin'),['19:00',0,'성산 숙소 체크인','섭지코지에서 차로 15분쯤 걸려요.']],b:'og'},
+{s:[['09:20',0,'성산 숙소 체크아웃','짐을 싣고 녹산로로 출발해요. 35분쯤 걸려요.'],['10:00','nok'],['11:10','sar'],eat('12:50','gyo','gasi'),['14:10','san'],['15:50',0,'함덕 숙소 체크인 후 휴식','저녁 전까지 쉬거나 함덕해수욕장과 서우봉 아래를 걸어요.'],dinner('18:00','ham2')],v:[['09:20',0,'성산 숙소 체크아웃','짐을 싣고 녹산로로 출발해요. 35분쯤 걸려요.'],['10:00','nok'],eat('12:00','gyo','gasi'),['13:30','sar'],['15:10','san'],dinner('18:00','ham2')],b:'hd'},
 {s:[['10:00','db'],eat('11:10','dong'),['12:40','mm'],['15:00','air','렌터카 반납까지 여유 있게 출발해요.']]}]},
 {id:'easy',n:'부모님 느긋하게',k:'운전 가장 적음',s:'함덕 바닷가에서 이틀 묵고 하루에 한두 곳만 가요. 성산 쪽을 빼는 대신 쉬는 시간이 길어요.',f:'숙소 1곳, 숲 3곳, 유채꽃 1곳',w:'걷기와 차 타는 시간을 줄이고 싶을 때',
 d:[{s:[['11:20','air','렌터카를 받아 출발해요.'],eat('12:00','port','myd'),['13:30','jeol'],['15:40',0,'숙소 체크인 후 휴식','함덕해수욕장을 가볍게 산책해요.'],dinner('18:00','ham1')],b:'hd'},
@@ -239,7 +239,7 @@ return `<li class="meal"><time>${two?'11:40':e[0]}</time><div><span>${m.m}</span
 ${m.g.filter(g=>G[g].f.length).map(g=>`<div class="fix"><h4>${G[g].n}에서 먹는다면</h4>${G[g].f.map(o=>opt(o,k,p)).join('')}</div>`).join('')}
 <details data-k="${k}" ${open.has(k)?'open':''}><summary id="s-${k}">${two?G[m.g[1]].n+(G[m.g[1]].f.length?' 그 외':''):'맛집'} ${n}곳 목록 보기</summary>${m.g.filter(g=>rest(g).length).map(g=>`${m.g.length>1&&!two?`<h4>${G[g].n}</h4>`:''}${m.g.length>1&&g=='gasi'?'<p>여기만 찜하면 점심을 먼저 먹고 사려니숲길로 가도록 순서가 바뀌어요.</p>':''}${rest(g).map(o=>opt(o,k,p)).join('')}`).join('')}</details></li>`};
 $('days').innerHTML=c.d.map((d,i)=>`<section class="day"><h3>${D[i]}</h3><ol>${stops(d).map(e=>{if(e[1].m)return meal(e);const p=P[e[1]];const n=p?(e[1]=='air'?(i?'공항으로 출발':'제주공항 출발'):p.q&&e[1]=='nok'?'녹산로 유채꽃길':p.n):(e[1]||e[2]),t=p?(e[2]||p.t):(e[1]?e[2]:e[3]);
-return `<li><time>${e[0]}</time><div><b>${n}</b><p>${t}</p>${p&&p.q?kk(p.q,p.n):''}</div></li>`}).join('')}</ol>${d.b?`<p class="bed"><b>숙박</b> <a href="${nv(P[d.b].n)}">${P[d.b].n} 찾아보기</a></p>${c.h&&!i?`<p class="stay">5명 숙소 후보<br>${c.h.map(v=>`<a href="${nv(v[0])}">${v[0]}</a>: ${v[1]}`).join('<br>')}<br>5명 투숙과 엘리베이터는 예약 전에 확인하세요.</p>`:''}`:''}</section>`).join('');
+return `<li><time>${e[0]}</time><div><b>${n}</b><p>${t}</p>${p&&p.q?kk(p.q,p.n):''}</div></li>`}).join('')}</ol>${d.b?`<p class="bed"><b>숙박</b> <a href="${nv(P[d.b].n)}">${P[d.b].n} 찾아보기</a></p>${c.h&&c.h[i]?`<div class="stay"><h4>5명 숙소 후보</h4>${c.h[i].map((v,n)=>`<p><b>${n+1}. ${v[0]}</b>${v[1]}</p><span class="go">${v[2]?`<a href="${v[2]}">트립닷컴에서 보기</a>`:''}<a href="${nv(v[3]||v[0])}" aria-label="${v[0]} 네이버 지도에서 보기">네이버 지도</a></span>`).join('')}</div>`:''}`:''}</section>`).join('');
 draw()}
 $('days').addEventListener('toggle',e=>{const k=e.target.dataset.k;if(k)open[e.target.open?'add':'delete'](k)},true);
 $('days').addEventListener('change',e=>{const {k}=e.target.dataset,v=e.target.value,id=e.target.id,l=(K[k]||[]).filter(o=>o!=v);if(e.target.checked)l.push(v);K[k]=l;try{localStorage.setItem('jeju-eat2',JSON.stringify(K))}catch(_){}
