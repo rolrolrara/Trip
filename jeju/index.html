@@ -127,6 +127,7 @@ dialog .in{padding:20px 0 48px;width:min(94vw,1100px)}dialog .lead{margin-bottom
 .kx{display:inline-block;padding:1px 10px;background:light-dark(#ffe684,#5a4a08);font-weight:700}
 #mh{scroll-margin-top:84px}#mpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
 #mpick button{min-height:48px;padding:6px 4px;border:2px solid var(--sea);border-radius:10px;background:none;color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;line-height:1.25;cursor:pointer}#mpick button[aria-pressed=true]{background:var(--sea);color:#fff}
+#pc{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}#pc th,#pc td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.5}#pc th:first-child{width:24%}#pc tbody th{line-height:1.3}#pc small{display:block;font-weight:400}
 #lmap{display:block;width:100%;background:#0b6f8c;border-radius:12px}.sp{cursor:pointer}
 #mroute{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}#mroute a{padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none}#mroute b{display:block;font:400 24px/1.2 "Do Hyeon",sans-serif}#mroute u{font-size:14px}
 #asks{margin:10px 0 24px;padding-left:20px}#asks li{padding:5px 0}
@@ -135,6 +136,8 @@ dialog .in{padding:20px 0 48px;width:min(94vw,1100px)}dialog .lead{margin-bottom
 <dialog id="stay" aria-labelledby="st"><header><h2 id="st">첫날 숙소 후보 비교</h2><button type="button" id="close">닫기</button></header>
 <div class="in"><p class="lead">3월 26일(금) 1박, 5명 기준. <span class="kx">노란 칸</span>이 그 항목에서 좋은 곳이에요. <a href="#lmap" id="tomap">지도 바로 보기</a></p>
 <table id="stbl"></table>
+<h3 style="margin-top:32px">숙소별 장단점</h3>
+<table id="pc"></table>
 <h3 id="mh" style="margin-top:32px">숙소 위치와 이동 경로</h3>
 <p>섭지코지에서 제주일도에 들러 저녁을 먹고 숙소로 가요. 점선은 다음 날 아침 녹산로 가는 길이에요.</p>
 <div id="mpick" role="group" aria-label="지도에서 볼 숙소"></div>
@@ -304,6 +307,9 @@ const ROW=['방','욕실','층','침대에서 자는 사람','최대 인원','�
 const IL=[P['eat-il'].y,P['eat-il'].x],mins=(a,b)=>{const d=1.3*Math.hypot((a[1]-b[1])*92.8,(a[0]-b[0])*111);return Math.round(d*1.5+5)};
 STAY.forEach(a=>{a.w=mins(IL,a.ll)});const tv=a=>[...a.v.slice(0,7),(a.no==6?'*':'')+a.w+'분',...a.v.slice(7)];
 $('stbl').innerHTML=`<thead><tr><td></td>${STAY.map(a=>`<th scope="col"><small>${a.no}번</small>${a.sn}</th>`).join('')}</tr></thead><tbody>${ROW.map((r,i)=>`<tr${i<3?' class="key"':''}><th scope="row">${r}</th>${STAY.map(a=>{const t=tv(a)[i],c=t[0];return `<td${c=='*'?' class="best"':c=='?'?' class="un"':''}>${t.replace(/^[*?]/,'')}</td>`}).join('')}</tr>`).join('')}<tr><th scope="row">보러 가기</th>${STAY.map(a=>`<td class="lk"><a href="${a.u}" aria-label="${a.n} 예약 페이지">예약</a><a href="${nv(a.q)}" aria-label="${a.n} 네이버 지도">지도</a></td>`).join('')}</tr></tbody>`;
+// 장점, 단점 하나씩
+const PC={1:['방이 3개이고 5명 모두 침대에서 자요.','1층은 요청해야 하고, 배정이 확실하지 않아요.'],2:['방 3개짜리 독채를 우리끼리 써요.','침대에서는 2명만 자고, 3명은 바닥에서 자요.'],3:['24만 원에 5명 모두 침대에서 자요.','욕실이 1개라 아침 준비가 오래 걸려요.'],5:['1층이라 부모님이 위층까지 오르내리지 않아요.','제주일도에서 29분 걸려요. 저녁 먹고 밤길을 오래 운전해요.'],6:['제주일도에서 7분으로 가장 가까워요.','39.6만 원으로 가장 비싸고, 이 가격은 환불이 안 돼요.']};
+$('pc').innerHTML=`<thead><tr><th scope="col">숙소</th><th scope="col">장점</th><th scope="col">단점</th></tr></thead><tbody>${STAY.map(a=>`<tr><th scope="row"><small>${a.no}번</small>${a.sn}</th>${PC[a.no].map(t=>`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody>`;
 $('asks').innerHTML=STAY.map(a=>`<li><b>${a.no}. ${a.n}</b>: ${a.ask}${a.no==1?' (1566-6089)':a.no==2?' (010-3147-2739)':a.no==6?' (1577-0069)':' (에어비앤비 메시지)'}</li>`).join('');
 // 첫 화면과 같은 그림 지도. 섬 동쪽만 크게 그림
 const SJ=[33.42421,126.93111],NS=[33.39866,126.7201];let on=STAY[0];
