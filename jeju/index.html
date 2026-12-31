@@ -140,12 +140,12 @@ dialog .in{padding:20px 0 48px;width:min(94vw,1100px)}dialog .lead{margin-bottom
 <p>거리, 전망, 편의점만 놓고 비교했어요.</p>
 <table id="pc"></table>
 <h3 id="mh" style="margin-top:32px">숙소 위치와 이동 경로</h3>
-<p>섭지코지에서 제주일도에 들러 저녁을 먹고 숙소로 가요. 점선은 다음 날 아침 녹산로 가는 길이에요.</p>
+<p>섭지코지에서 제주일도(저녁밥집)에 들렀다가 숙소로 가요. 점선은 다음 날 아침 녹산로 가는 길이에요.</p>
 <div id="mpick" role="group" aria-label="지도에서 볼 숙소"></div>
 <svg id="lmap" role="img" aria-label="숙소 다섯 곳과 섭지코지, 제주일도, 녹산로 위치를 그린 제주 동쪽 그림 지도"></svg>
 <div id="mroute" aria-live="polite"></div>
 <h3 style="margin-top:32px">예약 전에 물어보세요</h3><ul id="asks"></ul>
-<p><small>그림 지도의 선은 실제 도로 모양이 아니고, 제주일도는 겹치지 않게 조금 옮겨 그렸어요. 3번과 5번은 대략적인 위치예요. 4번은 후보에서 뺐어요. 2026년 12월 30일 기준이고 6번 요금은 트립비토즈의 3월 26일 가격(54평, 추가 인원 요금 없음), 1번, 3번, 5번은 직접 확인한 가격이고 2번은 기본 안내가예요. 6번 평점은 구글 기준이에요. 이동 시간은 추정값이에요.</small></p></div></dialog>
+<p><small>그림 지도의 선은 실제 도로 모양이 아니고, 제주일도(저녁밥집)은 겹치지 않게 조금 옮겨 그렸어요. 3번과 5번은 대략적인 위치예요. 4번은 후보에서 뺐어요. 2026년 12월 30일 기준이고 6번 요금은 트립비토즈의 3월 26일 가격(54평, 추가 인원 요금 없음), 1번, 3번, 5번은 직접 확인한 가격이고 2번은 기본 안내가예요. 6번 평점은 구글 기준이에요. 이동 시간은 추정값이에요.</small></p></div></dialog>
 
 <footer class="band" style="border-top:1px solid var(--line)"><div class="in"><p><small>2026년 12월 29일에 확인한 정보예요. 운영시간과 요금은 바뀔 수 있으니 방문 전에 다시 확인하세요.</small></p>
 <p><small>참고: <a href="https://www.jeju.com/blog/spot-jeju-march-canola-cherry-blossom">3월 꽃 명소와 개화일</a>, <a href="https://www.ktriptips.com/kor/tourspot/1906195">동백동산</a>, <a href="https://www.jeju.com/blog/cafe-oceanview-bakery-by-region">오션뷰 카페 영업시간</a>, <a href="https://autoreserve.com/en/restaurants/dUeFwKC2Abk5ng2KQoGn">머문 베이커리카페</a>, <a href="https://www.jeju.com/blog/itinerary-jeju-barrier-free-course">사려니숲길 무장애 코스</a>, <a href="https://www.jeju.com/blog/jeju-summer-escape-heat-forest">절물자연휴양림</a>, <a href="https://www.vegannews.co.kr/news/article.html?no=391320">서귀포 치유의 숲</a>, Google 지도 장소 정보와 후기</small></p></div></footer>
@@ -247,7 +247,7 @@ sn:'스테이<br>다랑쉬',v:["2개", "*2개", "*1층", "4명<br>1명은 바닥
 sn:'휘닉스<br>54평',v:["2개","*2개","배정<br>요청","4명<br>1명은 바닥","8명","*건물 안","*6분","43분","39.6만 원<br>무료 취소는 48.2만","4.3/5<br>후기 5,096","15:00","11:00"],ask:'리모델링한 A동으로 배정되는지, 낮은 층이 되는지'}];
 const C=[
 {id:'balance',n:'숲과 바다 균형',k:'가장 추천',s:'첫날은 성산, 둘째 날은 함덕 소노벨 제주에서 묵으며 숲, 유채꽃, 바다를 골고루 봐요. 첫날 저녁 이동이 짧고, 셋째 날 동백동산과 공항도 가까워요.',f:'숙소 2곳, 숲 3곳, 유채꽃 2곳',h:[STAY.map(a=>[a.n,`방 ${a.r}개, 욕실 ${a.b}개, ${a.fs}`,a.u,a.q,a.no]),[['소노벨 제주','함덕해수욕장까지 걸어서 가요. 객실은 스위트 취사형 오션뷰(27평)예요. 침실 2개, 욕실 1개, 더블침대 1개이고 3명은 요이불을 깔고 자요. 체크인 15:00~22:00, 체크아웃 11:00. 전화 1588-4888.','https://kr.trip.com/hotels/w/detail/?checkin=2027-03-27&checkout=2027-03-28&cityid=737&curr=KRW&hotelid=988307&locale=ko-KR&adult=5','소노벨 제주 함덕']]],fix:1,w:'처음부터 끝까지 무난한 코스를 원할 때',
-d:[{s:[['11:20','air','도착 후 렌터카를 받아 동쪽으로 출발해요.'],eat('12:30','port','bija'),['13:40','bija'],['15:30','ss'],['16:20','sj'],['17:40',{m:'저녁',g:['ssdin'],fx:'il',alt:['do','pm']}],snack('18:50'),['19:10',0,'성산 숙소 체크인','제주일도에서 후보 1, 2, 3은 15~17분, 비자림 근처인 후보 5는 29분, 섭지코지 옆인 후보 6은 7분쯤 걸려요.']],b:'og'},
+d:[{s:[['11:20','air','도착 후 렌터카를 받아 동쪽으로 출발해요.'],eat('12:30','port','bija'),['13:40','bija'],['15:30','ss'],['16:20','sj'],['17:40',{m:'저녁',g:['ssdin'],fx:'il',alt:['do','pm']}],snack('18:50'),['19:10',0,'성산 숙소 체크인','제주일도(저녁밥집)에서 후보 1, 2, 3은 15~17분, 비자림 근처인 후보 5는 29분, 섭지코지 옆인 후보 6은 7분쯤 걸려요.']],b:'og'},
 {s:[['09:20',0,'성산 숙소 체크아웃','짐을 싣고 녹산로로 출발해요. 숙소에 따라 30~45분 걸려요.'],['10:00','nok'],['11:10','sar'],eat('12:50','gyo','gasi'),['14:10','san'],['15:50',0,'소노벨 제주 체크인 후 휴식','저녁 전까지 쉬거나 함덕해수욕장과 서우봉 아래를 걸어요.'],dinner('18:00','ham2')],v:[['09:20',0,'성산 숙소 체크아웃','짐을 싣고 녹산로로 출발해요. 숙소에 따라 30~45분 걸려요.'],['10:00','nok'],eat('12:00','gyo','gasi'),['13:30','sar'],['15:10','san'],['16:50',0,'소노벨 제주 체크인 후 휴식','저녁 전까지 쉬거나 함덕해수욕장을 걸어요.'],dinner('18:00','ham2')],b:'hd'},
 {s:[['09:40',0,'소노벨 제주 체크아웃','짐을 싣고 동백동산으로 출발해요. 15분쯤 걸려요.'],['10:00','db'],eat('11:10','dong'),['12:40','mm'],['15:00','air','렌터카 반납까지 여유 있게 출발해요.']]}]},
 {id:'easy',n:'부모님 느긋하게',k:'운전 가장 적음',s:'함덕 바닷가에서 이틀 묵고 하루에 한두 곳만 가요. 성산 쪽을 빼는 대신 쉬는 시간이 길어요.',f:'숙소 1곳, 숲 3곳, 유채꽃 1곳',w:'걷기와 차 타는 시간을 줄이고 싶을 때',
@@ -304,12 +304,12 @@ const y=e.target.getBoundingClientRect().top;calc();bars();show(cur);$(id).focus
 const bars=()=>{const mx=Math.max(...C.map(c=>c.m));
 $('cmp').innerHTML=C.map(c=>`<div class="row"><b>${c.n}</b><div class="wrap"><div class="track"><div class="bar" style="width:${c.m/mx*100}%"></div></div><span>${hm(c.m)}</span></div><div>${c.w}<br><small>${c.f}</small></div></div>`).join('');};bars();
 // 첫날 숙소 비교 팝업. #stay 주소로 바로 열리고, 뒤로 가기로도 닫힘
-const ROW=['방','욕실','층','침대에서 자는 사람','최대 인원','편의점','섭지코지 거리','제주일도 거리','녹산로 거리','요금','평점','체크인','체크아웃'];
+const ROW=['방','욕실','층','침대에서 자는 사람','최대 인원','편의점','섭지코지 거리','제주일도<br><span style="word-break:keep-all">(저녁<wbr>밥집)</span><br>거리','녹산로 거리','요금','평점','체크인','체크아웃'];
 const IL=[P['eat-il'].y,P['eat-il'].x],mins=(a,b)=>{const d=1.3*Math.hypot((a[1]-b[1])*92.8,(a[0]-b[0])*111);return Math.round(d*1.5+5)};
 STAY.forEach(a=>{a.w=mins(IL,a.ll)});const tv=a=>[...a.v.slice(0,7),(a.no==6?'*':'')+a.w+'분',...a.v.slice(7)];
 $('stbl').innerHTML=`<thead><tr><td></td>${STAY.map(a=>`<th scope="col"><small>${a.no}번</small>${a.sn}</th>`).join('')}</tr></thead><tbody>${ROW.map((r,i)=>`<tr${i<3?' class="key"':''}><th scope="row">${r}</th>${STAY.map(a=>{const t=tv(a)[i],c=t[0];return `<td${c=='*'?' class="best"':c=='?'?' class="un"':''}>${t.replace(/^[*?]/,'')}</td>`}).join('')}</tr>`).join('')}<tr><th scope="row">보러 가기</th>${STAY.map(a=>`<td class="lk"><a href="${a.u}" aria-label="${a.n} 예약 페이지">예약</a><a href="${nv(a.q)}" aria-label="${a.n} 네이버 지도">지도</a></td>`).join('')}</tr></tbody>`;
 // 거리, 전망, 편의점 기준으로 장점, 단점 하나씩
-const PC={1:['<b>전망</b> 리조트 바로 앞이 바다예요. 아침 산책하기 좋아요.','<b>편의점</b> 1.5km 떨어져 있어 차로 가야 해요.'],2:['<b>전망</b> 한라산과 오름이 보여요.','<b>편의점</b> 1.8km로 가장 멀어요. 들어가기 전에 장을 보세요.'],3:['<b>전망</b> 창밖으로 우도와 성산일출봉이 보여요.','<b>거리</b> 다음 날 녹산로까지 41분 걸려요.'],5:['<b>편의점</b> 걸어서 1분이에요.','<b>거리</b> 제주일도에서 29분으로 가장 멀어요.'],6:['<b>거리</b> 제주일도에서 7분으로 가장 가깝고, 편의점도 건물 안에 있어요.','<b>전망</b> 바다가 보이는 방은 따로 골라야 하고, 추가 요금이 있어요.']};
+const PC={1:['<b>전망</b> 리조트 바로 앞이 바다예요. 아침 산책하기 좋아요.','<b>편의점</b> 1.5km 떨어져 있어 차로 가야 해요.'],2:['<b>전망</b> 한라산과 오름이 보여요.','<b>편의점</b> 1.8km로 가장 멀어요. 들어가기 전에 장을 보세요.'],3:['<b>전망</b> 창밖으로 우도와 성산일출봉이 보여요.','<b>거리</b> 다음 날 녹산로까지 41분 걸려요.'],5:['<b>편의점</b> 걸어서 1분이에요.','<b>거리</b> 제주일도(저녁밥집)에서 29분으로 가장 멀어요.'],6:['<b>거리</b> 제주일도(저녁밥집)에서 7분으로 가장 가깝고, 편의점도 건물 안에 있어요.','<b>전망</b> 바다가 보이는 방은 따로 골라야 하고, 추가 요금이 있어요.']};
 $('pc').innerHTML=`<thead><tr><th scope="col">숙소</th><th scope="col">장점</th><th scope="col">단점</th></tr></thead><tbody>${STAY.map(a=>`<tr><th scope="row"><small>${a.no}번</small>${a.sn}</th>${PC[a.no].map(t=>`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody>`;
 $('asks').innerHTML=STAY.map(a=>`<li><b>${a.no}. ${a.n}</b>: ${a.ask}${a.no==1?' (1566-6089)':a.no==2?' (010-3147-2739)':a.no==6?' (1577-0069)':' (에어비앤비 메시지)'}</li>`).join('');
 // 첫 화면과 같은 그림 지도. 섬 동쪽만 크게 그림
@@ -330,10 +330,10 @@ let o=`<path d="${p}Z" fill="#053e50" opacity=".45" transform="translate(5 8)"/>
 STAY.forEach(v=>{let [x,y]=at(v.ll);if(v.no==6)y=s[1]-32;const q=v==on,z=q?19:15,m=v.sn.replace('<br>','');
 o+=`<g class="sp" data-no="${v.no}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle cx="${x}" cy="${y}" r="${z}" fill="${q?'#c2325f':'#0b6f8c'}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${v.no}</text></g>`
 +(v.no==6?txt(x+z+7,y+6,'휘닉스','start',F,1):v.no==5||v.no==3?txt(v.no==3?x-8:x,y-z-9,m,'middle'):txt(x+10,y+z+19,m,'end'))});
-g.innerHTML=o+`<a href="${R.il.u}" aria-label="제주일도 네이버 지도에서 보기"><circle cx="${e[0]}" cy="${e[1]}" r="12" fill="#1d2529" stroke="#fff" stroke-width="3"/><text x="${e[0]}" y="${e[1]+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">밥</text></a>`+txt(e[0]-17,e[1]+5,'제주일도','end')+t1+t2}
+g.innerHTML=o+`<a href="${R.il.u}" aria-label="제주일도 네이버 지도에서 보기"><circle cx="${e[0]}" cy="${e[1]}" r="12" fill="#1d2529" stroke="#fff" stroke-width="3"/><text x="${e[0]}" y="${e[1]+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">밥</text></a>`+txt(e[0]-17,e[1]+2,'제주일도(저녁밥집)','end')+t1+t2}
 function pickStay(a){on=a;const nm=a.n.replace(/ (\(|로얄).*/,'');
 $('mpick').innerHTML=STAY.map(v=>`<button type="button" id="m-${v.no}" aria-pressed="${v==a}">${v.no}번<br>${v.sn}</button>`).join('');
-$('mroute').innerHTML=[['첫날 저녁, 섭지코지에서 제주일도',mins(SJ,IL)+'분',way('섭지코지','제주일도 성산점',SJ,IL)],['저녁 먹고, 제주일도에서 숙소',a.w+'분',way('제주일도 성산점',nm,IL,a.ll)],['둘째 날 아침, 숙소에서 녹산로',a.v[7],way(nm,'녹산로',a.ll,NS)]].map(([t,m,u])=>`<a href="${u}">${t}<b>약 ${m.replace('*','')}</b><u>카카오맵 길찾기</u></a>`).join('');drawStay()}
+$('mroute').innerHTML=[['첫날 저녁, 섭지코지에서 제주일도(저녁밥집)',mins(SJ,IL)+'분',way('섭지코지','제주일도 성산점',SJ,IL)],['저녁 먹고, 제주일도(저녁밥집)에서 숙소',a.w+'분',way('제주일도 성산점',nm,IL,a.ll)],['둘째 날 아침, 숙소에서 녹산로',a.v[7],way(nm,'녹산로',a.ll,NS)]].map(([t,m,u])=>`<a href="${u}">${t}<b>약 ${m.replace('*','')}</b><u>카카오맵 길찾기</u></a>`).join('');drawStay()}
 $('lmap').addEventListener('click',e=>{const t=e.target.closest('.sp');if(t)pickStay(STAY.find(v=>v.no==t.dataset.no))});
 const ro2=new ResizeObserver(drawStay);ro2.observe($('lmap').parentNode);
 $('mpick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pickStay(STAY.find(v=>'m-'+v.no==b.id));$(b.id).focus()}});
