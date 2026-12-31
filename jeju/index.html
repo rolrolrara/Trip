@@ -128,7 +128,7 @@ dialog .in{padding:20px 0 48px;width:min(94vw,1100px)}dialog .lead{margin-bottom
 #mh{scroll-margin-top:84px}#mpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
 #mpick button{min-height:48px;padding:6px 4px;border:2px solid var(--sea);border-radius:10px;background:none;color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;line-height:1.25;cursor:pointer}#mpick button[aria-pressed=true]{background:var(--sea);color:#fff}
 #lmap{display:block;width:100%;background:#0b6f8c;border-radius:12px}.sp{cursor:pointer}
-#mroute{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#mroute a{padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none}#mroute b{display:block;font:400 24px/1.2 "Do Hyeon",sans-serif}#mroute u{font-size:14px}
+#mroute{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}#mroute a{padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none}#mroute b{display:block;font:400 24px/1.2 "Do Hyeon",sans-serif}#mroute u{font-size:14px}
 #asks{margin:10px 0 24px;padding-left:20px}#asks li{padding:5px 0}
 @media(max-width:600px){#stbl{font-size:13px;letter-spacing:-.03em}#stbl th,#stbl td{padding:11px 2px}#mpick button{font-size:13px;padding:6px 1px;letter-spacing:-.03em}#stbl thead>tr>*{font-size:15px}#stbl thead td{width:15%}#stbl tbody th{font-size:13px}#stbl .key td{font-size:15px}#stbl .un{font-size:13px}.lk a{font-size:14px}}
 </style>
@@ -136,11 +136,12 @@ dialog .in{padding:20px 0 48px;width:min(94vw,1100px)}dialog .lead{margin-bottom
 <div class="in"><p class="lead">3월 26일(금) 1박, 5명 기준. <span class="kx">노란 칸</span>이 그 항목에서 좋은 곳이에요. <a href="#lmap" id="tomap">지도 바로 보기</a></p>
 <table id="stbl"></table>
 <h3 id="mh" style="margin-top:32px">숙소 위치와 이동 경로</h3>
+<p>섭지코지에서 제주일도에 들러 저녁을 먹고 숙소로 가요. 점선은 다음 날 아침 녹산로 가는 길이에요.</p>
 <div id="mpick" role="group" aria-label="지도에서 볼 숙소"></div>
-<svg id="lmap" role="img" aria-label="숙소 다섯 곳과 섭지코지, 녹산로 위치를 그린 제주 동쪽 그림 지도"></svg>
+<svg id="lmap" role="img" aria-label="숙소 다섯 곳과 섭지코지, 제주일도, 녹산로 위치를 그린 제주 동쪽 그림 지도"></svg>
 <div id="mroute" aria-live="polite"></div>
 <h3 style="margin-top:32px">예약 전에 물어보세요</h3><ul id="asks"></ul>
-<p><small>그림 지도의 선은 실제 도로 모양이 아니에요. 3번과 5번은 대략적인 위치예요. 4번은 후보에서 뺐어요. 2026년 12월 30일 기준이고 6번 요금은 트립비토즈의 3월 26일 가격(54평, 추가 인원 요금 없음), 1번, 3번, 5번은 직접 확인한 가격이고 2번은 기본 안내가예요. 6번 평점은 구글 기준이에요. 이동 시간은 추정값이에요.</small></p></div></dialog>
+<p><small>그림 지도의 선은 실제 도로 모양이 아니고, 제주일도는 겹치지 않게 조금 옮겨 그렸어요. 3번과 5번은 대략적인 위치예요. 4번은 후보에서 뺐어요. 2026년 12월 30일 기준이고 6번 요금은 트립비토즈의 3월 26일 가격(54평, 추가 인원 요금 없음), 1번, 3번, 5번은 직접 확인한 가격이고 2번은 기본 안내가예요. 6번 평점은 구글 기준이에요. 이동 시간은 추정값이에요.</small></p></div></dialog>
 
 <footer class="band" style="border-top:1px solid var(--line)"><div class="in"><p><small>2026년 12월 29일에 확인한 정보예요. 운영시간과 요금은 바뀔 수 있으니 방문 전에 다시 확인하세요.</small></p>
 <p><small>참고: <a href="https://www.jeju.com/blog/spot-jeju-march-canola-cherry-blossom">3월 꽃 명소와 개화일</a>, <a href="https://www.ktriptips.com/kor/tourspot/1906195">동백동산</a>, <a href="https://www.jeju.com/blog/cafe-oceanview-bakery-by-region">오션뷰 카페 영업시간</a>, <a href="https://autoreserve.com/en/restaurants/dUeFwKC2Abk5ng2KQoGn">머문 베이커리카페</a>, <a href="https://www.jeju.com/blog/itinerary-jeju-barrier-free-course">사려니숲길 무장애 코스</a>, <a href="https://www.jeju.com/blog/jeju-summer-escape-heat-forest">절물자연휴양림</a>, <a href="https://www.vegannews.co.kr/news/article.html?no=391320">서귀포 치유의 숲</a>, Google 지도 장소 정보와 후기</small></p></div></footer>
@@ -203,8 +204,8 @@ yy|용이식당|용이식당 서귀포|126.5606|33.2512|돼지 두루치기 한 
 hk|한끼 돔베정식|한끼 돔베정식 서귀포|126.5638|33.2507|돔베고기 정식, 반찬 15가지|10:30~21:00|064-794-4777|4.8|6
 db|제주동복해녀식당|제주동복해녀식당|126.7069|33.5535|회국수, 해물뚝배기, 바다 전망|10:00~18:30|064-783-4141|4.4|295
 hn|해녀촌|해녀촌 동복리|126.7099|33.5536|회국수, 고등어구이|09:00~19:00|064-783-5438|4.0|1499
-il|제주일도 성산점|제주일도 성산 신양로 107|126.9213|33.4368|흑돼지 구이, 3인 세트에 계란찜과 찌개 포함. 자리가 넓어요|12:00~23:00|010-3404-1568|4.7|367|https://naver.me/x3cKx2lb
-do|돌담애 성산 흑돼지|돌담애 성산 흑돼지|126.9172|33.4361|흑돼지 구이. 친절하다는 후기가 많아요|12:00~15:00, 16:00~22:00|010-3440-6605|4.5|53|https://naver.me/G5kiANKw
+il|제주일도 성산점|제주일도 성산 신양로 107|126.9213|33.4368|직원이 구워주는 흑돼지. 3인 세트에 계란찜과 찌개 포함. 자리가 넓어요|12:00~23:00|010-3404-1568|4.7|369|https://naver.me/x3cKx2lb
+do|돌담애 성산 흑돼지|돌담애 성산 흑돼지|126.9172|33.4361|흑돼지 구이. 직원이 구워줘요. 친절하다는 후기가 많아요|12:00~15:00, 16:00~22:00|010-3440-6605|4.5|53|https://naver.me/G5kiANKw
 cd|칠돈가 성산|칠돈가 성산 신양로 116|126.9221|33.4364|숙성 흑돼지 숯불구이|영업시간 확인 필요||3.3|4|https://naver.me/x0OgoTEs
 pm|제주흑돼지 품|제주흑돼지 품 성산|126.9222|33.4375|오겹살과 목살 세트, 비빔면. 직원이 구워줘요|15:00~23:00|010-3488-6020|4.6|14|https://naver.me/xSBTU6Wx
 id|제주일돈흑돼지|제주일돈흑돼지 성산|126.915|33.4327|숯불 흑돼지, 김치찌개. 바다가 보여요|13:00~23:00|064-783-9890|4.2|32|https://naver.me/xSBTUgwK
@@ -227,7 +228,7 @@ G.ssdin.c=['il','do','cd','pm','id','sj2'];
 const eat=(t,...g)=>[t,{m:'점심',g}],dinner=(t,...g)=>[t,{m:'저녁',g}],snack=t=>[t,{m:'야식 포장',g:['snack']}];
 let K={};try{K=JSON.parse(localStorage.getItem('jeju-eat2'))||{}}catch(_){}
 // picks: 찜한 식당들(기본 없음). sel: 운전 시간 계산에 쓰는 대표 위치(찜한 첫 집, 없으면 그 지역)
-const open=new Set(),own=m=>m.g.filter(g=>g!='port'),key=m=>own(m).join('-'),picks=m=>m.g.flatMap(g=>G[g].o).filter(o=>(K[key(m)]||[]).includes(o)),sel=m=>picks(m)[0]||G[own(m)[0]].o[0];
+const open=new Set(),own=m=>m.g.filter(g=>g!='port'),key=m=>own(m).join('-'),picks=m=>m.g.flatMap(g=>G[g].o).filter(o=>(K[key(m)]||[]).includes(o)),sel=m=>picks(m)[0]||m.fx||G[own(m)[0]].o[0];
 // 첫날 숙소 후보: no 번호, r 방, b 욕실, f 층, fs 층 짧게, d 상세 [항목, 내용], ask 예약 전 질문
 const STAY=[
 {no:1,ll:[33.38813,126.88977],n:'코코프리미어리조트 (구 오션갤러리)',r:3,b:2,fs:'1층 객실 있음',f:'1층 객실 있음, 배정은 요청해야 해요',ty:'리조트 객실, 43평',m:'4명 기준, 최대 6명',u:'https://www.trip.com/w/wdRnVKPclX2',q:'제주 성산읍 환해장성로 231',
@@ -242,7 +243,7 @@ sn:'스테이<br>다랑쉬',v:["2개", "*2개", "*1층", "4명<br>1명은 바닥
 sn:'휘닉스<br>54평',v:["2개","*2개","배정<br>요청","4명<br>1명은 바닥","8명","*건물 안","*6분","43분","39.6만 원<br>무료 취소는 48.2만","4.3/5<br>후기 5,096","15:00","11:00"],ask:'리모델링한 A동으로 배정되는지, 낮은 층이 되는지'}];
 const C=[
 {id:'balance',n:'숲과 바다 균형',k:'가장 추천',s:'첫날은 성산, 둘째 날은 함덕 소노벨 제주에서 묵으며 숲, 유채꽃, 바다를 골고루 봐요. 첫날 저녁 이동이 짧고, 셋째 날 동백동산과 공항도 가까워요.',f:'숙소 2곳, 숲 3곳, 유채꽃 2곳',h:[STAY.map(a=>[a.n,`방 ${a.r}개, 욕실 ${a.b}개, ${a.fs}`,a.u,a.q,a.no]),[['소노벨 제주','함덕해수욕장까지 걸어서 가요. 객실은 스위트 취사형 오션뷰(27평)예요. 침실 2개, 욕실 1개, 더블침대 1개이고 3명은 요이불을 깔고 자요. 체크인 15:00~22:00, 체크아웃 11:00. 전화 1588-4888.','https://kr.trip.com/hotels/w/detail/?checkin=2027-03-27&checkout=2027-03-28&cityid=737&curr=KRW&hotelid=988307&locale=ko-KR&adult=5','소노벨 제주 함덕']]],fix:1,w:'처음부터 끝까지 무난한 코스를 원할 때',
-d:[{s:[['11:20','air','도착 후 렌터카를 받아 동쪽으로 출발해요.'],eat('12:30','port','bija'),['13:40','bija'],['15:30','ss'],['16:20','sj'],dinner('17:40','ssdin'),snack('18:50'),['19:10',0,'성산 숙소 체크인','섭지코지에서 차로 15~20분 걸려요. 비자림 근처인 후보 5는 30분, 섭지코지 옆인 후보 6은 5분쯤이에요.']],b:'og'},
+d:[{s:[['11:20','air','도착 후 렌터카를 받아 동쪽으로 출발해요.'],eat('12:30','port','bija'),['13:40','bija'],['15:30','ss'],['16:20','sj'],['17:40',{m:'저녁',g:['ssdin'],fx:'il',alt:['do','pm']}],snack('18:50'),['19:10',0,'성산 숙소 체크인','제주일도에서 후보 1, 2, 3은 15~17분, 비자림 근처인 후보 5는 29분, 섭지코지 옆인 후보 6은 7분쯤 걸려요.']],b:'og'},
 {s:[['09:20',0,'성산 숙소 체크아웃','짐을 싣고 녹산로로 출발해요. 숙소에 따라 30~45분 걸려요.'],['10:00','nok'],['11:10','sar'],eat('12:50','gyo','gasi'),['14:10','san'],['15:50',0,'소노벨 제주 체크인 후 휴식','저녁 전까지 쉬거나 함덕해수욕장과 서우봉 아래를 걸어요.'],dinner('18:00','ham2')],v:[['09:20',0,'성산 숙소 체크아웃','짐을 싣고 녹산로로 출발해요. 숙소에 따라 30~45분 걸려요.'],['10:00','nok'],eat('12:00','gyo','gasi'),['13:30','sar'],['15:10','san'],['16:50',0,'소노벨 제주 체크인 후 휴식','저녁 전까지 쉬거나 함덕해수욕장을 걸어요.'],dinner('18:00','ham2')],b:'hd'},
 {s:[['09:40',0,'소노벨 제주 체크아웃','짐을 싣고 동백동산으로 출발해요. 15분쯤 걸려요.'],['10:00','db'],eat('11:10','dong'),['12:40','mm'],['15:00','air','렌터카 반납까지 여유 있게 출발해요.']]}]},
 {id:'easy',n:'부모님 느긋하게',k:'운전 가장 적음',s:'함덕 바닷가에서 이틀 묵고 하루에 한두 곳만 가요. 성산 쪽을 빼는 대신 쉬는 시간이 길어요.',f:'숙소 1곳, 숲 3곳, 유채꽃 1곳',w:'걷기와 차 타는 시간을 줄이고 싶을 때',
@@ -275,8 +276,8 @@ const F=W<500?13:15,hx=X(126.533),hy=Y(33.362),q=k*.12;
 let o=`<path d="${p}Z" fill="#053e50" opacity=".45" transform="translate(5 8)"/><path d="${p}Z" fill="#ffd22e"/><path d="M${hx-q*1.7} ${hy+q*.35}Q${hx-q*.5} ${hy} ${hx-q*.18} ${hy-q*.42}Q${hx} ${hy-q*.3} ${hx+q*.18} ${hy-q*.42}Q${hx+q*.6} ${hy} ${hx+q*1.7} ${hy+q*.35}Z" fill="#e3ad12"/><text x="${hx}" y="${hy+q*.28}" text-anchor="middle" font-size="13" fill="#4a3700">한라산</text>`;
 cur.r.forEach(r=>{o+=`<polyline points="${r.map(i=>X(P[i].x)+','+Y(P[i].y)).join(' ')}" fill="none" stroke="#1d2529" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round" opacity=".65"/>`});
 const seen=new Set();let t='';
-cur.r.forEach((r,i)=>[...r,...stops(cur.d[i]).filter(e=>e[1].m).flatMap(e=>picks(e[1]).map(o=>'eat-'+o))].forEach(id=>{const a=P[id];if((a.h&&!a.eat)||seen.has(id))return;seen.add(id);const x=X(a.x),y=Y(a.y),e=id=='air'?'':i+1,lk=v=>`<a href="${a.u||nv(a.q||a.n)}" aria-label="${a.n} 네이버 지도에서 보기"><title>${a.n}</title>${v}</a>`;
-if(a.eat){if(Object.values(K).flat().includes(id.slice(4)))o+=lk(`<circle cx="${x}" cy="${y}" r="6" fill="#c2325f" stroke="#fff" stroke-width="2"/>`);return}
+cur.r.forEach((r,i)=>[...r,...stops(cur.d[i]).filter(e=>e[1].m).flatMap(e=>[...new Set([e[1].fx,...picks(e[1])])].filter(Boolean).map(o=>'eat-'+o))].forEach(id=>{const a=P[id];if((a.h&&!a.eat)||seen.has(id))return;seen.add(id);const x=X(a.x),y=Y(a.y),e=id=='air'?'':i+1,lk=v=>`<a href="${a.u||nv(a.q||a.n)}" aria-label="${a.n} 네이버 지도에서 보기"><title>${a.n}</title>${v}</a>`;
+if(a.eat){if(Object.values(K).flat().includes(id.slice(4))||cur.d.some(d=>d.s.some(e=>'eat-'+e[1].fx==id)))o+=lk(`<circle cx="${x}" cy="${y}" r="6" fill="#c2325f" stroke="#fff" stroke-width="2"/>`);return}
 o+=lk(`<circle cx="${x}" cy="${y}" r="9" fill="${e?'#1d2529':'#fff'}" stroke="${e?'#fff':'#1d2529'}" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${e}</text>`);
 const [dx,dy,an]={t:[0,-15,'middle'],l:[-14,5,'end'],r:[14,5,'start'],br:[10,20,'start']}[a.a];const sea=a.a=='t'&&a.y>33.5;
 t+=`<text x="${x+dx}" y="${y+dy}" text-anchor="${an}" font-size="${F}" font-weight="700" fill="${sea?'#fff':'#1d2529'}" stroke="${sea?'#0b6f8c':'#ffd22e'}" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${a.n}</text>`}));
@@ -285,11 +286,11 @@ function show(c){cur=c;
 $('tabs').innerHTML=C.map(v=>`<button id="tab-${v.id}" aria-pressed="${v==c}"><span>${v.k}</span>${v.n}</button>`).join('');
 $('sum').innerHTML=`<h2>${c.n}</h2><p>${c.s}</p><p style="margin-top:8px"><b>${c.f}, 운전 ${hm(c.m)}</b></p>`;
 $('dt').textContent=c.n+' 일정';
-const opt=(o,k,p)=>{const a=R[o];return `<div class="opt"><b>${a.n}</b><p>${a.t}<br>${a.h}${a.p?`<br>${a.p}`:''}<br>구글 평점 ${a.g} (${(+a.c).toLocaleString()}명)</p>${kk(a.q,a.n,a.u)}<label for="r-${k}-${o}"><input type="checkbox" id="r-${k}-${o}" data-k="${k}" value="${o}" ${p.includes(o)?'checked':''}>찜하기</label></div>`};
-const meal=e=>{const m=e[1],k=key(m),p=picks(m),two=m.g[0]=='port',cand=m.g.flatMap(g=>G[g].c||[]),rest=g=>G[g].o.filter(o=>!G[g].f.includes(o)),n=m.g.flatMap(rest).length;
-return `<li class="meal"><time>${two?'11:40':e[0]}</time><div><span>${m.m}</span><b>${m.g.map(g=>G[g].n).join(' 또는 ')}</b>${two?`<p>공항 근처면 11:40, ${G[m.g[1]].n}면 ${e[0]}쯤 먹어요.</p>`:''}${cand.length?`<p class="cand">${m.m} 후보 ${cand.length}곳: ${cand.map(o=>`<a href="${R[o].u}">${R[o].n}</a>`).join(', ')}</p>`:''}${p.length?`<p>찜한 곳: ${p.map(o=>`<a href="${R[o].u||nv(R[o].q)}">${R[o].n}</a>`).join(', ')}</p>`:''}</div>
-${m.g.filter(g=>G[g].f.length).map(g=>`<div class="fix">${g=='snack'?'':`<h4>${G[g].n}에서 먹는다면</h4>`}${G[g].f.map(o=>opt(o,k,p)).join('')}</div>`).join('')}
-${n?`<details data-k="${k}" ${open.has(k)?'open':''}><summary id="s-${k}">${two?G[m.g[1]].n+(G[m.g[1]].f.length?' 그 외':''):'맛집'} ${n}곳 목록 보기</summary>${m.g.filter(g=>rest(g).length).map(g=>`${m.g.length>1&&!two?`<h4>${G[g].n}</h4>`:''}${m.g.length>1&&g=='gasi'?'<p>여기만 찜하면 점심을 먼저 먹고 사려니숲길로 가도록 순서가 바뀌어요.</p>':''}${rest(g).map(o=>(G[g].c&&o==G[g].c[0]?'<h4>직접 고른 후보</h4>':G[g].c&&o==G[g].o[G[g].c.length]?'<h4>그 외 식당</h4>':'')+opt(o,k,p)).join('')}`).join('')}</details>`:''}</li>`};
+const opt=(o,k,p,no)=>{const a=R[o];return `<div class="opt"><b>${a.n}</b><p>${a.t}<br>${a.h}${a.p?`<br>${a.p}`:''}<br>구글 평점 ${a.g} (${(+a.c).toLocaleString()}명)</p>${kk(a.q,a.n,a.u)}${no?'':`<label for="r-${k}-${o}"><input type="checkbox" id="r-${k}-${o}" data-k="${k}" value="${o}" ${p.includes(o)?'checked':''}>찜하기</label>`}</div>`};
+const meal=e=>{const m=e[1],k=key(m),p=picks(m),two=m.g[0]=='port',cand=m.fx?[]:m.g.flatMap(g=>G[g].c||[]),rest=g=>G[g].o.filter(o=>!G[g].f.includes(o)&&o!=m.fx),n=m.g.flatMap(rest).length;
+return `<li class="meal"><time>${two?'11:40':e[0]}</time><div><span>${m.m}</span><b>${m.fx?R[m.fx].n:m.g.map(g=>G[g].n).join(' 또는 ')}</b>${m.alt?`<p>직원이 구워주는 흑돼지집으로 골랐어요. 자리가 없으면 ${m.alt.map(o=>`<a href="${R[o].u}">${R[o].n}</a>`).join(', ')} 중에서 고르세요.</p>`:''}${two?`<p>공항 근처면 11:40, ${G[m.g[1]].n}면 ${e[0]}쯤 먹어요.</p>`:''}${cand.length?`<p class="cand">${m.m} 후보 ${cand.length}곳: ${cand.map(o=>`<a href="${R[o].u}">${R[o].n}</a>`).join(', ')}</p>`:''}${p.length?`<p>찜한 곳: ${p.map(o=>`<a href="${R[o].u||nv(R[o].q)}">${R[o].n}</a>`).join(', ')}</p>`:''}</div>
+${m.fx?`<div class="fix">${opt(m.fx,k,p,1)}</div>`:''}${m.g.filter(g=>G[g].f.length).map(g=>`<div class="fix">${g=='snack'?'':`<h4>${G[g].n}에서 먹는다면</h4>`}${G[g].f.map(o=>opt(o,k,p)).join('')}</div>`).join('')}
+${n?`<details data-k="${k}" ${open.has(k)?'open':''}><summary id="s-${k}">${two?G[m.g[1]].n+(G[m.g[1]].f.length?' 그 외':''):m.fx?'다른 맛집':'맛집'} ${n}곳 목록 보기</summary>${m.g.filter(g=>rest(g).length).map(g=>`${m.g.length>1&&!two?`<h4>${G[g].n}</h4>`:''}${m.g.length>1&&g=='gasi'?'<p>여기만 찜하면 점심을 먼저 먹고 사려니숲길로 가도록 순서가 바뀌어요.</p>':''}${rest(g).map(o=>(G[g].c&&o==rest(g)[0]?'<h4>직접 고른 후보</h4>':G[g].c&&o==G[g].o[G[g].c.length]?'<h4>그 외 식당</h4>':'')+opt(o,k,p)).join('')}`).join('')}</details>`:''}</li>`};
 $('days').innerHTML=c.d.map((d,i)=>`<section class="day"><h3>${D[i]}</h3><ol>${stops(d).map(e=>{if(e[1].m)return meal(e);const p=P[e[1]];const n=p?(e[1]=='air'?(i?'공항으로 출발':'제주공항 출발'):p.q&&e[1]=='nok'?'녹산로 유채꽃길':p.n):(e[1]||e[2]),t=p?(e[2]||p.t):(e[1]?e[2]:e[3]);
 return `<li><time>${e[0]}</time><div><b>${n}</b><p>${t}</p>${p&&p.q?kk(p.q,p.n):''}</div></li>`}).join('')}</ol>${d.b?`<p class="bed"><b>숙박</b> ${c.fix==i?`${c.h[i][0][0]} (확정)`:`<a href="${nv(P[d.b].n)}">${P[d.b].n} 찾아보기</a>`}</p>${c.h&&c.h[i]?`<div class="stay"><h4>${c.fix==i?'확정한 숙소':'5명 숙소 후보'}</h4>${i?'':'<button type="button" class="pop" data-stay>첫날 숙소 5곳 한눈에 비교</button>'}${c.h[i].map((v,n)=>`<p><b>${c.fix==i?'':(v[4]||n+1)+'. '}${v[0]}</b>${v[1]}${v[5]?`<br>주변: ${v[5]}`:''}</p><span class="go">${v[2]?`<a href="${v[2]}">${v[2].includes('airbnb')?'에어비앤비':v[2].includes('tripbtoz')?'트립비토즈':'트립닷컴'}에서 보기</a>`:''}<a href="${nv(v[3]||v[0])}" aria-label="${v[0]} 네이버 지도에서 보기">네이버 지도</a></span>`).join('')}</div>`:''}`:''}</section>`).join('');
 draw()}
@@ -299,30 +300,33 @@ const y=e.target.getBoundingClientRect().top;calc();bars();show(cur);$(id).focus
 const bars=()=>{const mx=Math.max(...C.map(c=>c.m));
 $('cmp').innerHTML=C.map(c=>`<div class="row"><b>${c.n}</b><div class="wrap"><div class="track"><div class="bar" style="width:${c.m/mx*100}%"></div></div><span>${hm(c.m)}</span></div><div>${c.w}<br><small>${c.f}</small></div></div>`).join('');};bars();
 // 첫날 숙소 비교 팝업. #stay 주소로 바로 열리고, 뒤로 가기로도 닫힘
-const ROW=['방','욕실','층','침대에서 자는 사람','최대 인원','편의점','섭지코지 거리','녹산로 거리','요금','평점','체크인','체크아웃'];
-$('stbl').innerHTML=`<thead><tr><td></td>${STAY.map(a=>`<th scope="col"><small>${a.no}번</small>${a.sn}</th>`).join('')}</tr></thead><tbody>${ROW.map((r,i)=>`<tr${i<3?' class="key"':''}><th scope="row">${r}</th>${STAY.map(a=>{const t=a.v[i],c=t[0];return `<td${c=='*'?' class="best"':c=='?'?' class="un"':''}>${t.replace(/^[*?]/,'')}</td>`}).join('')}</tr>`).join('')}<tr><th scope="row">보러 가기</th>${STAY.map(a=>`<td class="lk"><a href="${a.u}" aria-label="${a.n} 예약 페이지">예약</a><a href="${nv(a.q)}" aria-label="${a.n} 네이버 지도">지도</a></td>`).join('')}</tr></tbody>`;
+const ROW=['방','욕실','층','침대에서 자는 사람','최대 인원','편의점','섭지코지 거리','제주일도 거리','녹산로 거리','요금','평점','체크인','체크아웃'];
+const IL=[P['eat-il'].y,P['eat-il'].x],mins=(a,b)=>{const d=1.3*Math.hypot((a[1]-b[1])*92.8,(a[0]-b[0])*111);return Math.round(d*1.5+5)};
+STAY.forEach(a=>{a.w=mins(IL,a.ll)});const tv=a=>[...a.v.slice(0,7),(a.no==6?'*':'')+a.w+'분',...a.v.slice(7)];
+$('stbl').innerHTML=`<thead><tr><td></td>${STAY.map(a=>`<th scope="col"><small>${a.no}번</small>${a.sn}</th>`).join('')}</tr></thead><tbody>${ROW.map((r,i)=>`<tr${i<3?' class="key"':''}><th scope="row">${r}</th>${STAY.map(a=>{const t=tv(a)[i],c=t[0];return `<td${c=='*'?' class="best"':c=='?'?' class="un"':''}>${t.replace(/^[*?]/,'')}</td>`}).join('')}</tr>`).join('')}<tr><th scope="row">보러 가기</th>${STAY.map(a=>`<td class="lk"><a href="${a.u}" aria-label="${a.n} 예약 페이지">예약</a><a href="${nv(a.q)}" aria-label="${a.n} 네이버 지도">지도</a></td>`).join('')}</tr></tbody>`;
 $('asks').innerHTML=STAY.map(a=>`<li><b>${a.no}. ${a.n}</b>: ${a.ask}${a.no==1?' (1566-6089)':a.no==2?' (010-3147-2739)':a.no==6?' (1577-0069)':' (에어비앤비 메시지)'}</li>`).join('');
 // 첫 화면과 같은 그림 지도. 섬 동쪽만 크게 그림
-const SJ=[33.42421,126.93111],NS=[33.39866,126.7201];let on=STAY[3];
+const SJ=[33.42421,126.93111],NS=[33.39866,126.7201];let on=STAY[0];
 const way=(a,b,x,y)=>`https://map.kakao.com/link/from/${encodeURIComponent(a)},${x}/to/${encodeURIComponent(b)},${y}`;
 function drawStay(){const g=$('lmap'),W=g.clientWidth;if(!W)return;
 const k=Math.min(W/.32,1750),H=Math.round(.225*k*1.196),X=x=>W/2+(x-126.84)*k,Y=y=>(33.575-y)*k*1.196,F=W<500?14:17;
 g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.style.height=H+'px';
 const c=L.map(p=>[X(p[0]),Y(p[1])]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
 let p='M'+mid(c[c.length-1],c[0]);c.forEach((a,i)=>p+=`Q${a} ${mid(a,c[(i+1)%c.length])}`);
-const at=q=>[X(q[1]),Y(q[0])],s=at(SJ),n=at(NS),h=at(on.ll);if(on.no==6)h[1]=s[1]-32;
+const at=q=>[X(q[1]),Y(q[0])],s=at(SJ),n=at(NS),h=at(on.ll);if(on.no==6)h[1]=s[1]-32;const e=[s[0]-34,s[1]-34];
 const txt=(x,y,t,an,z=F,sea)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${z}" font-weight="700" fill="${sea?'#fff':'#1d2529'}" stroke="${sea?'#0b6f8c':'#ffd22e'}" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
 const line=(a,b,d)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#c2325f" stroke-width="5" stroke-linecap="round" ${d?'stroke-dasharray="2 11"':''}/>`;
-const tag=(a,b,t,sh)=>{let [x,y]=mid(a,b);if(sh&&Math.hypot(a[0]-b[0],a[1]-b[1])<150)on.no==2?y-=24:on.no==3?x-=34:(x+=40,y+=18);if(!sh){x=a[0]+(b[0]-a[0])*.7;y=a[1]+(b[1]-a[1])*.7}return `<rect x="${x-29}" y="${y-15}" width="58" height="30" rx="15" fill="#c2325f"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${t}</text>`};
+const pill=(x,y,t)=>`<rect x="${x-29}" y="${y-15}" width="58" height="30" rx="15" fill="#c2325f"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${t}</text>`;
+const far=Math.hypot(e[0]-h[0],e[1]-h[1]),t1=on.no==1?pill(h[0]+54,h[1]-4,on.w+'분'):far>95?pill(...mid(e,h),on.w+'분'):'',t2=pill(h[0]+(n[0]-h[0])*.7,h[1]+(n[1]-h[1])*.7,on.v[7].replace('*',''));
 const spot=q=>`<circle cx="${q[0]}" cy="${q[1]}" r="10" fill="#fff" stroke="#1d2529" stroke-width="4"/>`;
-let o=`<path d="${p}Z" fill="#053e50" opacity=".45" transform="translate(5 8)"/><path d="${p}Z" fill="#ffd22e"/>`+line(s,h)+line(h,n,1)+spot(s)+spot(n)+txt(s[0]+17,s[1]+12,'섭지코지','start',F,1)+txt(n[0],n[1]+31,'녹산로','middle');
+let o=`<path d="${p}Z" fill="#053e50" opacity=".45" transform="translate(5 8)"/><path d="${p}Z" fill="#ffd22e"/>`+line(s,e)+line(e,h)+line(h,n,1)+spot(s)+spot(n)+txt(s[0]+17,s[1]+12,'섭지코지','start',F,1)+txt(n[0],n[1]+31,'녹산로','middle');
 STAY.forEach(v=>{let [x,y]=at(v.ll);if(v.no==6)y=s[1]-32;const q=v==on,z=q?19:15,m=v.sn.replace('<br>','');
 o+=`<g class="sp" data-no="${v.no}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle cx="${x}" cy="${y}" r="${z}" fill="${q?'#c2325f':'#0b6f8c'}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${v.no}</text></g>`
 +(v.no==6?txt(x+z+7,y+6,'휘닉스','start',F,1):v.no==5||v.no==3?txt(v.no==3?x-8:x,y-z-9,m,'middle'):txt(x+10,y+z+19,m,'end'))});
-g.innerHTML=o+(on.no==6?'':tag(s,h,on.v[6].replace('*',''),1))+tag(h,n,on.v[7].replace('*',''))}
+g.innerHTML=o+`<a href="${R.il.u}" aria-label="제주일도 네이버 지도에서 보기"><circle cx="${e[0]}" cy="${e[1]}" r="12" fill="#1d2529" stroke="#fff" stroke-width="3"/><text x="${e[0]}" y="${e[1]+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">밥</text></a>`+txt(e[0]-17,e[1]+5,'제주일도','end')+t1+t2}
 function pickStay(a){on=a;const nm=a.n.replace(/ (\(|로얄).*/,'');
 $('mpick').innerHTML=STAY.map(v=>`<button type="button" id="m-${v.no}" aria-pressed="${v==a}">${v.no}번<br>${v.sn}</button>`).join('');
-$('mroute').innerHTML=[['첫날 저녁, 섭지코지에서 숙소',a.v[6],way('섭지코지',nm,SJ,a.ll)],['둘째 날 아침, 숙소에서 녹산로',a.v[7],way(nm,'녹산로',a.ll,NS)]].map(([t,m,u])=>`<a href="${u}">${t}<b>약 ${m.replace('*','')}</b><u>카카오맵 길찾기</u></a>`).join('');drawStay()}
+$('mroute').innerHTML=[['첫날 저녁, 섭지코지에서 제주일도',mins(SJ,IL)+'분',way('섭지코지','제주일도 성산점',SJ,IL)],['저녁 먹고, 제주일도에서 숙소',a.w+'분',way('제주일도 성산점',nm,IL,a.ll)],['둘째 날 아침, 숙소에서 녹산로',a.v[7],way(nm,'녹산로',a.ll,NS)]].map(([t,m,u])=>`<a href="${u}">${t}<b>약 ${m.replace('*','')}</b><u>카카오맵 길찾기</u></a>`).join('');drawStay()}
 $('lmap').addEventListener('click',e=>{const t=e.target.closest('.sp');if(t)pickStay(STAY.find(v=>v.no==t.dataset.no))});
 const ro2=new ResizeObserver(drawStay);ro2.observe($('lmap').parentNode);
 $('mpick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pickStay(STAY.find(v=>'m-'+v.no==b.id));$(b.id).focus()}});
@@ -337,7 +341,7 @@ const pick=()=>{if(location.hash=='#stay'){if(!$('days').innerHTML)show(cur);ope
 addEventListener('popstate',pick);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id.slice(4);show(C.find(c=>c.id==id));$('tab-'+id).focus();try{history.replaceState(null,'','#'+id)}catch(_){}});
 
-const T=[['eat','저녁 식당에 5명 자리 예약하고, 가기 전 휴무와 브레이크타임 전화로 확인하기.'],['fly','항공권 예약하기. 금요일 오전 출발, 일요일 저녁 귀가예요. 일요일 저녁 비행기는 빨리 차니 먼저 잡으세요.'],['room','첫날(3월 26일) 숙소 정하고 예약하기.'],['sono','소노벨 제주 예약 확인하기. 3월 27일 1박, 5명, 스위트(취사/오션뷰/더블)가 맞는지 보세요.'],['car','5명과 짐이 들어가는 7인승 이상 렌터카 예약하기.'],['fest','2027년 전농로 왕벚꽃축제와 서귀포유채꽃축제 날짜 확인하기. 겹치면 교통이 막힐 수 있어요.'],['heal','깊은 숲길 코스라면 서귀포 치유의 숲 예약하기. 자리가 남으면 현장 입장도 가능해요.'],['bloom','출발 일주일 전 녹산로와 성산 꽃 상태를 최근 사진으로 확인하기.'],['wear','운동화, 바람막이, 얇은 패딩 챙기기.']];
+const T=[['ildo','첫날 저녁 제주일도(010-3404-1568) 예약하기. 3월 26일 금요일 17:40, 5명. 고기를 구워주는지도 물어보세요.'],['eat','둘째 날 저녁 식당에 5명 자리 예약하고, 가기 전 휴무와 브레이크타임 전화로 확인하기.'],['fly','항공권 예약하기. 금요일 오전 출발, 일요일 저녁 귀가예요. 일요일 저녁 비행기는 빨리 차니 먼저 잡으세요.'],['room','첫날(3월 26일) 숙소 정하고 예약하기.'],['sono','소노벨 제주 예약 확인하기. 3월 27일 1박, 5명, 스위트(취사/오션뷰/더블)가 맞는지 보세요.'],['car','5명과 짐이 들어가는 7인승 이상 렌터카 예약하기.'],['fest','2027년 전농로 왕벚꽃축제와 서귀포유채꽃축제 날짜 확인하기. 겹치면 교통이 막힐 수 있어요.'],['heal','깊은 숲길 코스라면 서귀포 치유의 숲 예약하기. 자리가 남으면 현장 입장도 가능해요.'],['bloom','출발 일주일 전 녹산로와 성산 꽃 상태를 최근 사진으로 확인하기.'],['wear','운동화, 바람막이, 얇은 패딩 챙기기.']];
 let S={};try{S=JSON.parse(localStorage.getItem('jeju-chk2'))||{}}catch(_){}
 $('chk').innerHTML=T.map(([i,t])=>`<label><input type="checkbox" id="c-${i}" ${S[i]?'checked':''}><span>${t}</span></label>`).join('');
 $('chk').addEventListener('change',e=>{S[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem('jeju-chk2',JSON.stringify(S))}catch(_){}});
